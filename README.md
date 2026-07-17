@@ -24,6 +24,33 @@
 - If improvement is needed, the agent retries the step automatically using its own reasoning (within safe limits).
 - Ensures output quality and coherence before proceeding.
 
+## System Workflow
+
+```text
+Research Query
+       │
+       ▼
+Query Refinement
+       │
+       ▼
+arXiv Paper Retrieval
+       │
+       ▼
+Summarization
+       │
+       ▼
+Citation Generation
+       │
+       ▼
+Hypothesis Generation
+       │
+       ▼
+Self Reflection
+       │
+       ▼
+Final Research Report
+```
+
 ### 🧰 Modular Toolset
 | Tool          | Functionality |
 |---------------|---------------|
