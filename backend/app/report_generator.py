@@ -9,7 +9,7 @@ load_dotenv()
 def generate_section(summaries, topic, section_type):
     api_key = os.getenv("IBM_API_KEY")
     project_id = os.getenv("WATSONX_PROJECT_ID")
-    region = "eu-gb"
+    region = os.getenv("WATSONX_REGION", "eu-gb")
     url = f"https://{region}.ml.cloud.ibm.com"
 
     creds = Credentials(api_key=api_key, url=url)

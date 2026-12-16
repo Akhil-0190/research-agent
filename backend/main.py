@@ -1,19 +1,32 @@
+import os
+
+from dotenv import load_dotenv
 from fastapi import FastAPI, Query
-from app.routes import router
 from fastapi.middleware.cors import CORSMiddleware
+
 from agent_controller import ResearchAgent
+from app.routes import router
 
-app = FastAPI(title="Research Agent - Cluster 1")
+load_dotenv()
 
-app.include_router(router)
+app = FastAPI(title="ResearchAgent API")
+
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+    if origin.strip()
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # <-- React dev server
+    allow_origins=cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(router)
+
 
 @app.get("/agent")
 def run_research_agent(q: str = Query(..., description="Your research question")):
@@ -29,6 +42,6 @@ def run_research_agent(q: str = Query(..., description="Your research question")
             "summaries": output.get("summaries", []),
             "citations": output.get("citations", []),
             "hypothesis": output.get("hypothesis", ""),
-            "report": output.get("report", {})
-        }
+            "report": output.get("report", {}),
+        },
     }
