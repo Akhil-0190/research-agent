@@ -2,7 +2,7 @@
 
 **ResearchAgent** is an agentic AI system that automates academic literature workflows using IBM Granite foundation models and the arXiv API. Given a natural-language research question, it refines the query, retrieves relevant papers, generates concise summaries and formatted citations, proposes research hypotheses, and compiles a structured research report.
 
-> Built during the **IBM SkillsBuild AICTE Internship** (Edunet Foundation & IBM Cloud).
+> Developed collaboratively during the **IBM SkillsBuild AICTE Internship** (Edunet Foundation & IBM Cloud).
 
 ---
 
